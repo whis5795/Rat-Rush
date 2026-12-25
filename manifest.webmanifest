@@ -1,0 +1,11 @@
+{
+ "name":"Rata Rush WiFi","short_name":"Rata Rush","lang":"es","id":"./",
+ "description":"Corre con Miel, esquiva el tráfico y vence a los jefes con tus amigos por WiFi.",
+ "start_url":"./","scope":"./","display":"standalone",
+ "background_color":"#211343","theme_color":"#211343","categories":["games"],
+ "icons":[
+  {"src":"iconos/miel-192.png","type":"image/png","sizes":"192x192"},
+  {"src":"iconos/miel-512.png","type":"image/png","sizes":"512x512"},
+  {"src":"iconos/miel-seguro.png","type":"image/png","sizes":"512x512","purpose":"maskable"}
+ ]
+}

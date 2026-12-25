@@ -1,0 +1,112 @@
+RATA RUSH WiFi 1.0  ·  INSTALACIÓN
+
+ANDROID 9 O POSTERIOR
+Descomprime el ZIP, abre RataRush.apk e instala Rata Rush. Busca el icono de Miel. El APK incluye el juego, la música y el servidor WiFi. No necesitas Python ni un ordenador si usas un Android como anfitrión. Necesitas Android System WebView actualizado y un dispositivo compatible con WebGL 2.
+
+DOS JUGADORES SIN ORDENADOR
+1. Conecten ambos dispositivos al mismo WiFi privado. Mantengan el juego abierto y las pantallas encendidas.
+2. En el primer Android, abre Multijugador y selecciona Equipo o PvP. Escribe tu apodo y un código de 4 a 8 letras o números. Deja seleccionada la opción «Crear en este móvil» y pulsa Entrar.
+3. Comparte con tu compañero la dirección que aparecerá, el código y el modo. Si la dirección es http://192.168.1.20:8000/ la IP es 192.168.1.20.
+4. En el otro Android, abre Multijugador, elige «Unirme por IP» y escribe solo la IP. Selecciona el mismo modo, introduce el mismo código y pulsa Entrar. Si usas un navegador, abre la dirección completa y elige Multijugador con el mismo modo y código.
+5. La salida se sincroniza automáticamente. En PvP, si el anfitrión pierde primero debe permanecer en la pantalla de resultados hasta que el otro termine. Volver al menú del anfitrión cierra la sala.
+
+IPHONE Y IPAD
+Usa Safari para abrir la dirección completa del Android anfitrión o del servidor de ordenador. En Compartir → Añadir a pantalla de inicio puedes guardar el acceso con el icono de Miel. Depende de que el anfitrión esté activo y mantenga la misma dirección. El APK es exclusivo de Android.
+
+ORDENADOR COMO ANFITRIÓN OPCIONAL
+Con Python 3.9 o posterior abre Iniciar-Windows.bat o Iniciar-Mac-Linux.command. También puedes usar los comandos del final de esta guía. No necesitas instalar bibliotecas adicionales.
+En el ordenador anfitrión abre http://localhost:8000/ en Chrome o Edge. Para instalar la aplicación web, entra en Ajustes → Instalar app o usa el menú del navegador. Tras la primera carga completa, podrás jugar en solitario sin el servidor. Para jugar en red vuelve a iniciar el servidor.
+Los otros dispositivos deben usar la IP del ordenador, nunca localhost.
+
+SI NO CONECTA
+Usa una red privada de confianza con IPv4 y acceso entre dispositivos. Algunas redes de invitados aíslan los dispositivos. Comprueba la IP actual y que el puerto 8000 esté libre. No expongas el servidor a Internet. Los datos de la carrera viajan por la red local sin cifrar. Usa apodos.
+La app y el navegador guardan sus propios saldos y compras. Al desinstalar o borrar datos puedes perder ese progreso.
+
+CONTROLES
+Arrastra en la mitad inferior de la pantalla. Al levantar el dedo, el personaje se alinea con el carril más cercano.
+En ordenador usa las flechas o las teclas A y D. Para pausar en solitario pulsa P, Esc o el botón de pausa.
+Toca la ventana pequeña de la derecha o pulsa C para alternar entre tercera persona, vista cenital y primera persona.
+En tercera persona y en la vista cenital el personaje ahora se ve un 30 % más grande, sin las cuatro barras de colores. El área de colisión sigue siendo la misma.
+
+CALIDAD GRÁFICA
+En Ajustes → Calidad gráfica puedes elegir Bajo, Medio, Alto o Ultra. El juego empieza en Bajo, que adapta la resolución si el rendimiento baja. La selección se guarda en este navegador. La cifra en píxeles indica la resolución de renderizado de la escena.
+Medio, Alto y Ultra aumentan el detalle del cielo, la pista y el terreno. Ultra usa hasta tres veces la resolución por eje de la ventana, con un límite aproximado de 8,4 millones de píxeles y los límites del dispositivo. Los niveles altos consumen más batería y memoria.
+
+SALIDA DE LA CARRERA
+Al jugar o reiniciar verás una cuenta atrás de tres segundos. La cámara rodea a tu personaje y vuelve a la vista que elegiste antes de que el semáforo se ponga en verde. En WiFi, el servidor sincroniza la salida.
+Si activas la reducción de movimiento del dispositivo o desactivas los efectos de velocidad, verás la cuenta atrás desde tu vista habitual.
+
+JEFES DE BIOMA
+Cada 2.700 m aparece un jefe del bioma en el que te encuentres. Si estás volando o en un atajo, el encuentro comienza al volver a la pista. Para probar cualquiera de los diez jefes, entra en Ajustes → Practicar jefes. El entrenamiento no cambia ni el récord ni las monedas guardadas.
+La cámara se abre para que veas los siete carriles. Sigue usando el control habitual. Tu carril está marcado en turquesa en la parte inferior. Evita las franjas rojas con cruces cuando se agote la cuenta atrás. El jefe ataca tres, cuatro o cinco carriles a la vez según la vida que le quede.
+Entra en el carril dorado y pasa sobre el cañón. Te lanza automáticamente contra el jefe y vuelves a la carretera. Cada impacto le quita 10 de sus 50 puntos de vida. Tras el quinto, el tráfico vuelve y dispones de 42 m de protección. Si eliges un carril libre sin cañón, esquivas el ataque y puedes intentarlo de nuevo en la siguiente ronda.
+En Equipo y en PvP ambos pueden usar el mismo cañón. Dos impactos simultáneos restan hasta 20 puntos. El punto turquesa señala el carril del compañero.
+
+FIN DE LA CARRERA
+Después de cada choque aparece un solo potenciador al azar con su símbolo y su función. No se repite en dos carreras consecutivas de la misma sesión. Puedes consultar los siete en Ajustes → Biomas, cámaras y poderes → Rampas y poderes.
+Si chocas, el personaje rebota a cámara lenta y aparecen estrellas antes del resultado. La distancia y las monedas se guardan en el momento del choque. La animación dura algo más de un segundo y no afecta al resultado de la partida.
+Si activas la reducción de movimiento del dispositivo o desactivas los efectos de velocidad, el resultado aparece con un fundido breve.
+
+INTRODUCCIÓN Y MÚSICA
+Al abrir el juego verás una introducción 3D de unos cinco segundos. Puedes saltarla con el botón Saltar, Esc, Intro o la barra espaciadora.
+Puedes repetirla en Ajustes → Ver introducción. Si tu dispositivo tiene activada la reducción de movimiento, el juego abre el menú directamente.
+La música instrumental original se reproduce en bucle y está integrada en index.html. Si el navegador bloquea el inicio automático, toca Activar música o cualquier botón para que empiece a sonar.
+En Ajustes → Música puedes cambiar el volumen. Al 0 % se silencia la música y se conservan los efectos de sonido. El volumen se guarda en este navegador.
+La pista se detiene al pausar la partida, ocultar la pestaña o salir del juego.
+
+TIENDA Y MIS SKINS
+Miel, la rata original, es la única skin gratuita. Las 642 skins del Calendario internacional 2027 requieren una compra con monedas de carrera antes de equiparlas, también en práctica y en WiFi. Solo se paga una vez por cada skin. Todas tienen las mismas habilidades.
+Desde Tienda puedes filtrar por precio, mes y día, buscar una celebración, recorrer los resultados con las flechas y girar el modelo 3D. Prueba a buscar «abogado» para ver la toga, el libro y el mazo.
+Cada modelo cuesta 600, 1.200, 2.400 o 4.500 monedas de carrera. Pulsa Comprar, revisa el saldo que quedará y pulsa Confirmar. Si te faltan monedas verás cuántas necesitas. La compra es permanente en ese navegador y dirección mientras conserves los datos del sitio.
+Pulsa Equipar después de comprar o elige una skin en Mis skins. Cambiar entre tus personajes es gratis. Al actualizar desde la versión sin tienda conservas el saldo en el mismo sitio y vuelves a empezar con Miel.
+El progreso se guarda localmente para cada jugador. Cada instalación y cada dirección del navegador mantienen su propio saldo.
+En Ajustes → Galería 3D puedes examinar los diez vehículos, las tres variantes especiales, los siete potenciadores y los tres peligros aéreos.
+
+RECORRIDO
+La pista tiene siete carriles. De vez en cuando aparece una señal con la distancia y el lado del próximo atajo. Entra por el arco turquesa en el carril exterior indicado o sigue por la ruta principal.
+El desvío dura 120 m. Te guía automáticamente, sin vehículos ni obstáculos y con un 32 % más de velocidad. Recoges 34 monedas en fila y 10 al salir. Al volver a la carretera recuperas el control. En Equipo basta que entre uno para que vayan los dos. En PvP cada jugador decide si entra.
+En Ajustes → Biomas, cámaras y poderes puedes elegir el primer bioma y la cámara.
+El paisaje cambia cada 900 m. Las diez zonas son Sierra, Dunas, Glaciar, Selva, Costa, Sakura, Caldera, Órbita, Otoño y Aurora.
+Las curvas se siguen automáticamente. Tú controlas la posición lateral. Verás el terreno del siguiente bioma mezclarse con el anterior antes de llegar al límite.
+La posición y la separación de los vehículos cambian en cada partida. En WiFi ambos jugadores comienzan en Sierra con el mismo recorrido.
+Pasa por las rampas naranjas con flechas para saltar automáticamente sobre un vehículo estacionado al otro lado. El tráfico en movimiento deja libre ese carril mientras la rampa está visible.
+La primera rampa siempre está libre de tablas. A partir de la segunda, cada rampa tiene un 4 % de probabilidad de llevar una tabla en cualquier bioma.
+Si ves una rampa roja con una X, cambia de carril. La tabla vertical del vehículo bloquea incluso el punto más alto del salto. Sigue la fila de monedas del desvío.
+La pala amarilla ocupa más ancho y el interceptor azul se acerca más rápido. El escudo y la fase siguen protegiendo de los choques.
+Recoge las filas de monedas doradas. En las rampas, mantente en el carril durante el salto para recoger el arco completo.
+El contador bajo la distancia muestra las monedas de la carrera. El menú muestra el total acumulado en este navegador.
+Cuando se llena la barra de turbo, tu velocidad aumenta un 24 % durante tres segundos.
+En Ajustes puedes cambiar la sensibilidad, desactivar el sonido y reducir los efectos visuales.
+El récord, los amigos, el personaje y los ajustes se guardan en el navegador.
+
+POTENCIADORES
+Cada poder activo tiene su propio icono y una barra de 30 segmentos verdes sobre el control de movimiento. Las barras se vacían de derecha a izquierda y muestran los segundos restantes. Se detienen con la pausa.
+Los tiempos de los efectos que dependen de la distancia incluyen los cambios de velocidad y el turbo. La barra del resorte abarca el salto hasta el aterrizaje. La del pulso termina al rebasar la segunda fila despejada.
+El escudo muestra ×1 y conserva la barra completa hasta que absorbe un impacto. Tras el vuelo, el paracaídas indica la protección al aterrizar.
+
+El escudo azul absorbe un impacto.
+El imán rojo atrae monedas y recoge el próximo poder desde cualquier carril.
+El fantasma violeta activa la fase para atravesar obstáculos y autos durante 65 m.
+El radar verde marca la ruta libre durante 110 m.
+El resorte naranja te hace saltar ante el siguiente peligro.
+El sol amarillo activa una onda dorada que despeja dos filas. Sus vehículos y obstáculos dejan de ser peligrosos al instante, incluso mientras se desvanecen.
+El cohete blanco y rojo es el propulsor. Tiene un 2 % de probabilidad de aparecer en cada punto de potenciador, incluido el primero.
+
+SOBRE LAS NUBES
+El propulsor dura 30 segundos de juego. En solitario, la pausa detiene el contador. 
+Deslízate como en tierra para seguir las monedas. Esquiva los globos, los aviones de hélice y las nubes eléctricas. Chocar sin protección termina la carrera en solitario y en PvP. En Equipo cuesta una vida.
+Al aterrizar tienes 36 m de protección para retomar el control en tierra.
+
+MULTIJUGADOR WIFI PARA DOS
+Equipo. Cada uno controla su carril. Comparten tres vidas, distancia, monedas, escudo, poderes, rampas, atajos y vuelos. Un choque sin protección cuesta una vida. Cada moneda se cuenta una vez y se suma íntegra a la cartera de ambos. Las compras son individuales.
+PvP. Cada uno corre por su cuenta. Gana quien llega más lejos y, en caso de empate, quien recoge más monedas en la carrera. Quien llega primero al jefe espera al otro. Si los dos siguen en carrera, se alían solo para la batalla, con tres vidas temporales compartidas. Los escudos personales no absorben ataques durante la alianza. Tras vencer vuelven a competir. Si uno ya perdió, el superviviente puede seguir solo.
+
+CONEXIÓN MEDIANTE ORDENADOR
+1. Descomprime todo en un ordenador con Python 3.9 o posterior.
+2. En esa carpeta ejecuta python servidor.py (Windows) o python3 servidor.py (Mac/Linux).
+3. Conecta los dos dispositivos a la misma wifi privada de confianza. En ambos abre http://IP:8000/ sustituyendo IP por la dirección IPv4 wifi del ordenador. Si la dirección que imprime el programa no funciona, consulta la IPv4 en los ajustes de red. Algunas redes de invitados impiden la conexión entre dispositivos.
+4. Pulsa Multijugador y escribe un apodo. Elige el mismo modo y código de sala de 4 a 8 letras o números en ambas pantallas. Mantén las dos pestañas activas. Espera el resultado antes de salir. Para repetir, ambos vuelven al menú y entran otra vez.
+5. Detén el servidor con Ctrl+C al terminar. No lo expongas a Internet.
+Los apodos no son cuentas. Amigos es una agenda local sin invitaciones.
+En navegadores que impiden cerrar pestañas, Salir deja el juego en reposo.
+Motor Three.js r160. Tipografías Nunito y Racing Sans One. Licencias adjuntas.
