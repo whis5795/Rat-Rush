@@ -83,7 +83,7 @@ input[type=range]{touch-action:none;width:100%;padding:0;accent-color:var(--aqua
 .turbo .meter{border-color:var(--aqua);box-shadow:0 0 22px #41fffda8}.turbo #fill{background:var(--aqua)}
 #peer:not(:empty){max-width:44vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:auto;font-size:14px;background:#291447bd;padding:3px 9px;border-radius:11px}
 #hud #peer{position:absolute;left:50%;transform:translateX(-50%);top:calc(var(--top) + clamp(64px,4.3vh + 43px,87px))}
-#bossBar,#bossFoot{display:none;position:absolute;left:50%;transform:translateX(-50%);pointer-events:none;z-index:2}
+#bossBar{display:none;position:absolute;left:50%;transform:translateX(-50%);pointer-events:none;z-index:2}
 #hud.battle :is(.meter,.tally,#swap,#zone,.pad,#forkHint,#count){visibility:hidden}
 #hud.battle #bossBar{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 10px;top:var(--top);width:min(440px,calc(100% - 134px));border:2px solid #f3adff;border-radius:15px;padding:7px 12px;background:linear-gradient(160deg,#442763,#1a1137);box-shadow:0 4px #180a32}
 #bossName{font:clamp(15px,3.7vw,23px)/1 Race;color:#ffeb70;text-align:left}
@@ -91,23 +91,11 @@ input[type=range]{touch-action:none;width:100%;padding:0;accent-color:var(--aqua
 #bossHearts{grid-column:1/-1;display:flex;gap:4px;transform:skew(-12deg)}
 #bossHearts i{height:10px;border-radius:2px;flex:1;background:linear-gradient(#ffa08c,#fe435c 46%,#cb1967)}
 #bossHearts .spent{background:#685083}
-#hud.battle #bossFoot{display:flex;flex-direction:column;gap:5px;align-items:center;bottom:var(--bottom)}
-#bossText{white-space:nowrap;font:clamp(16px,2.9vh,25px)/1 Race;background:#251343eb;color:white;border-radius:12px;padding:6px 13px;box-shadow:0 3px #160c2d}
-#bossText.impact{color:var(--yellow)}
-#bossRoad:not([hidden]){display:flex;gap:4px;border-radius:11px;background:#180e36e0;padding:5px}
-#bossRoad i{display:grid;place-items:center;position:relative;font:900 20px/1 sans-serif;color:white;width:clamp(26px,8vw,48px);height:clamp(22px,3.6vh,34px);border-radius:5px;background:#584674}
-#bossRoad .risk{background:#cd2851}
-#bossRoad .gun{background:#ffdc46;color:#381142}
-#bossRoad .here{outline:3px solid #65fff7;outline-offset:0}
-#hud.battle #timers{bottom:calc(var(--bottom) + 86px)}
 #hud.battle #peer{top:calc(var(--top) + 68px)}
 @media(max-height:520px){
  #hud.battle #bossBar{padding:5px 10px;top:6px;width:310px}
  #bossName{font-size:17px}
  #bossHearts i{height:7px}
- #hud.battle #bossFoot{bottom:5px;flex-direction:row;gap:7px}
- #hud.battle #bossRoad i{width:25px;height:19px;font-size:16px}
- #hud.battle #timers{bottom:41px}
  #hud.battle #peer{left:12px;top:8px;max-width:19vw;transform:none}
 }
 #count{position:absolute;pointer-events:none;top:max(var(--top),8vh);left:50%;transform:translateX(-50%);font-size:clamp(17px,min(7vw,4.5vh),40px);--lit:#ff345b}
@@ -263,7 +251,6 @@ button[aria-pressed=true]{color:#151139;background:var(--aqua);border-color:#c3f
  #offer{min-height:23px}
 }
 
-#bossRoad i.mate{position:relative}#bossRoad i.mate:before{content:'';position:absolute;top:-7px;left:50%;transform:translateX(-50%);width:9px;height:9px;border-radius:50%;border:2px solid #231136;background:var(--aqua)}
 .install{align-self:center;font-size:15px;min-height:36px;gap:9px}
 .install img{width:26px;height:26px;border-radius:7px}
 .appLogo{width:86px;height:86px;align-self:center;border-radius:21px}
@@ -272,18 +259,10 @@ button[aria-pressed=true]{color:#151139;background:var(--aqua);border-color:#c3f
 .card:has(#linkMode){gap:11px;padding:19px}
 .card:has(#linkMode) h2{font-size:30px}
 .card:has(#linkMode) small{font-size:13px}
-#bossClock{width:94%;height:5px;border-radius:6px;background:#24133b;overflow:hidden}
-#bossClock i{display:block;height:100%;transform-origin:left;background:var(--bar)}
-#bossState{white-space:nowrap;background:#201330ee;font:14px Nun;color:#ffb8bf;padding:2px 11px;border-radius:12px}
-#bossState.counter{color:#ffe560}
-#bossState.fury{color:#fff;background:#b6174b}
-#bossText{font-size:clamp(15px,4.3vw,23px)}
-#hud.battle #timers{bottom:calc(var(--bottom) + 128px)}
-@media(max-height:520px){
- #bossClock,#bossState{display:none}
- #bossText{font-size:16px}
- #hud.battle #timers{bottom:46px}
-}
+#hud.battle #timers{width:auto;bottom:calc(var(--bottom) + 6px)}
+#hud.battle .powerGauge:not(.shieldCharge),#hud.battle .powerTrack{display:none}
+#hud.battle .shieldCharge{display:flex;gap:5px;align-items:center;padding:4px 10px 4px 5px;border-radius:22px;background:#19152feb}
+#hud.battle .shieldCharge output{font-size:18px;background:none}
 @media(max-width:350px){
  #hud.battle #bossBar{width:calc(100% - 111px);padding-inline:7px}
  #bossName{font-size:14px}
@@ -5490,21 +5469,22 @@ function vehicle(b,i=0,ability=0){
 }
 
 // Each client expands the same seed independently. Only nearby waves are kept.
-const rows=[],front=2.145,halfWidth=.973
+const rows=[]
 // Distances use the runner's frame. Oncoming vehicles close at twice road speed.
 const upcoming=[],drawAhead=104,drawBehind=13,rampOffset=6.5,maxStagger=2.6
 const rampLookahead=drawAhead+rampOffset+drawBehind/2+maxStagger
 const rocketChance=.02,boardChance=.04
 let trafficSeed,nextRamp,nextGift,giftIndex,banked=0,coins=0,lastCoin=-100
 const shortcutLength=120,shortcutOffset=7.2,shortcutCoins=34
-let branchSeed=0,ride=null,exitStamp=-99,shownBranch=null
+const shortcutSpacing=1200,firstShortcut=390,shortcutJitter=120
+let branchSeed=0,ride=null,shownBranch=null
 const branchWindow=new Map()
 function branchNear(m){
- const k=Math.max(0,Math.round((m-236)/600))
+ const k=Math.max(0,Math.floor(m/shortcutSpacing))
  if(branchWindow.has(k))return branchWindow.get(k)
  const n=(branchSeed+Math.imul(k+1,0x9e3779b1))|0
  const bits=Math.imul(n^(n>>>16),0x45d9f3b)>>>0
- const start=600*k+146+(bits%63),side=(bits&1024)?1:-1
+ const start=k*shortcutSpacing+firstShortcut+bits%(shortcutJitter+1),side=(bits&1024)?1:-1
  const b={start,end:start+shortcutLength,side,lane:side*outerLane}
  if(branchWindow.size>=5)branchWindow.delete(branchWindow.keys().next().value)
  branchWindow.set(k,b)
@@ -5519,7 +5499,7 @@ function resetRows(key){
  trafficSeed=1
  for(let a of String(key))trafficSeed=(trafficSeed*31+a.charCodeAt(0))%2147483647
  trafficSeed=trafficSeed||1
- branchSeed=trafficSeed;branchWindow.clear();ride=null;exitStamp=-99
+ branchSeed=trafficSeed;branchWindow.clear();ride=null
  curvePhase=roll()*tau;curveSide=roll()<.5?-1:1
  upcoming.length=rows.length=0;nextRamp=1;nextGift=3;giftIndex=Math.floor(roll()*6)
  banked=coins=coinCount=0;lastCoin=coinLand=coinSound=-100
@@ -5602,12 +5582,15 @@ function jumpArc(delta){
 }
 // Ten-second cycles with a three-second automatic boost. An integrated
 // speed curve keeps positions independent of rendering frequency.
-const cruise=t=>29-12.5*Math.exp(-t/21)
-const meters=t=>29*t+262.5*Math.expm1(-t/21)
+const acceleration=.045
+const cruise=t=>29-12.5*Math.exp(-t/21)+acceleration*t
+const meters=t=>29*t+262.5*Math.expm1(-t/21)+acceleration*t*t/2
 function speedAt(t){return cruise(t)*(t%10>=7?1.24:1)}
 function distanceAt(t){
  let cycles=Math.floor(t/10),rest=t-cycles*10
  let boosted=87*cycles+262.5*(Math.exp(-10/21)-Math.exp(-7/21))*(1-Math.exp(-cycles*10/21))/(1-Math.exp(-10/21))
+ // Integrate the linear acceleration over every completed boost [10i+7,10i+10].
+ boosted+=acceleration*cycles*(15*cycles+10.5)
  if(rest>7)boosted+=meters(t)-meters(cycles*10+7)
  return meters(t)+.24*boosted
 }
@@ -5653,7 +5636,7 @@ const powerIcon=id=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+gaug
 function addTimer(id,from,to){
  removeTimer(id)
  const el=document.createElement('div')
- el.className='powerGauge'
+ el.className=id===0?'powerGauge shieldCharge':'powerGauge'
  el.style.setProperty('--tint',giftColors[id]||'#81fff5')
  el.setAttribute('role','meter')
  el.setAttribute('aria-label',gifts[id]||'Protección de aterrizaje')
@@ -5880,13 +5863,61 @@ function coinEffect(meter){
  }
  ctx.restore()
 }
+// Road units, independent of zoom, cosmetics and the decorative tail.
+const bodyHalf=.23,bodyDepth=.57,coinDepth=bodyDepth+.22
+const giftHalf=[.77,.72,.94,.84,.74,.91,.79]
+// Half width, half length, height. Keep protrusions separate from the chassis.
+const fixedBounds=[[1,.19,1.1],[1.09,.67,1.26],[1.06,.48,1.68],[1.02,.29,1.15],[.92,.65,1.3],[1.09,.67,1.43],[1.06,.48,1.68]]
+const vehicleBounds=[[1.09,2.08,1.44],[1.09,2.09,1.65],[1.15,2.18,2.04],[1.09,2.08,1.98],[1.09,2.18,2.12],[1.09,2.18,2.1],[1.09,2.1,2.18],[1.12,2.2,1.54],[1.09,2.08,2.03],[1,2.22,1.9]]
+// Clip a continuous lateral path to the time it overlaps the object's depth.
+// A descending jump or an expiring power can expose the player mid-contact.
+function sideContact(path,lo,hi,lane,half,top){
+ const startX=path(lo)-lane,delta=path(hi)-lane-startX
+ let enter=lo,leave=hi
+ if(Math.abs(delta)<1e-9){
+  if(Math.abs(startX)>half)return Infinity
+ }else{
+  const a=(-half-startX)/delta,b=(half-startX)/delta
+  enter=lo+(hi-lo)*Math.max(0,Math.min(a,b))
+  leave=lo+(hi-lo)*Math.min(1,Math.max(a,b))
+  if(enter>leave)return Infinity
+ }
+ if(top<3.8&&heightAt(enter)>top){
+  const land=launch+9*(1+Math.sqrt(1-top/3.8))
+  return land<=leave?land:Infinity
+ }
+ return enter
+}
+function touch(at,mate,lo,hi,lane,half,top=Infinity){
+ if(hi<lo)return Infinity
+ const hit=sideContact(at,lo,hi,lane,half+bodyHalf,top)
+ return mate?Math.min(hit,sideContact(mate,lo,hi,lane,half+bodyHalf,top)):hit
+}
+function trafficContact(car,old,dest,at,mate){
+ const v=carSpeed(car),middle=car.at
+ const begin=Math.max(old,phaseEnd,invEnd)
+ if(begin>middle+3||dest<middle-3)return Infinity
+ const bounds=car.type===-2?fixedBounds[hazard(car)-7]:vehicleBounds[planet(middle)]
+ const depth=(bounds[1]+bodyDepth)/v
+ let hit=touch(at,mate,Math.max(begin,middle-depth),Math.min(dest,middle+depth),car.lane,bounds[0],bounds[2])
+ if(car.ability===1){
+  // Only the upright board reaches the top of a jump.
+  hit=Math.min(hit,touch(at,mate,Math.max(begin,middle-(.49+bodyDepth)/v),Math.min(dest,middle+(.25+bodyDepth)/v),car.lane,.75,4.93))
+ }else if(car.ability===2){
+  // The snowplough projects out in front, not beside the rear tyres.
+  hit=Math.min(hit,touch(at,mate,Math.max(begin,middle-(2.34+bodyDepth)/v),Math.min(dest,middle-(1.64-bodyDepth)/v),car.lane,1.76,1.13))
+ }
+ return hit
+}
 function gather(old,dest,at,mate){
- for(let row of rows){
-  if(row.center>dest+12)break
-  for(let c of row.line){
-   if(c.taken||c.at<=old||c.at>dest)continue
-   if(!magnet&&((Math.abs(c.x-at(c.at))>1.18&&(!mate||Math.abs(c.x-mate(c.at))>1.18))||Math.abs(heightAt(c.at)-c.h)>1.15))continue
-   c.taken=true;takeGold(c.at,magnet?at(c.at):c.x)
+ for(const row of rows){
+  if(row.center>dest+12+coinDepth)break
+  for(const c of row.line){
+   if(c.taken||c.at+coinDepth<old||c.at-coinDepth>dest)continue
+   const lo=Math.max(old,c.at-coinDepth),hi=Math.min(dest,c.at+coinDepth)
+   const hit=magnet?lo:touch(at,mate,lo,hi,c.x,.54)
+   if(hit===Infinity||(!magnet&&Math.abs(heightAt(hit)-c.h)>1.15))continue
+   c.taken=true;takeGold(hit,magnet?at(hit):c.x)
   }
  }
 }
@@ -5910,7 +5941,7 @@ function raceStep(old,dest,from,to){
   takeGold(b.start+10+3*b.collected++,b.lane+branchShift(b,dest))
  }
  if(dest>=b.end){
-  takeGold(b.end,b.lane,10);exitStamp=elapsed;ride=null
+  takeGold(b.end,b.lane,10);ride=null
   if(dest>b.end)return advance(b.end,dest,b.lane,b.lane)
  }
  return {dist:dest,x:b.lane,hit:false}
@@ -5927,14 +5958,20 @@ function advance(old,dest,from,to,full=dest){
   if(center>dest+10)break
   if(center<old-5)continue
   let slot=center-9
-  if(old<=slot&&dest>=slot&&j>seenPickup){
-   seenPickup=j
-   if(row.gift>=0&&(magnet||Math.abs(at(slot)-row.itemX)<=1.44||joint&&Math.abs(mate(slot)-row.itemX)<=1.44)){
-    magnet=false;collect(row.gift,j,slot)
-    if(flight)return {dist:dest,x:to,hit:false}
-   }
-   if(row.ramp&&(Math.abs(at(slot)-row.itemX)<1.47||joint&&Math.abs(mate(slot)-row.itemX)<1.47)){
-    launch=slot;ramps++;tone(270,960,.48,'triangle')
+  if(j>seenPickup&&dest>=slot-1&&old<=slot+5){
+   if(row.gift>=0){
+    const lo=Math.max(old,slot-.96),hi=Math.min(dest,slot+.96)
+    const hit=magnet&&lo<=hi?lo:touch(at,mate,lo,hi,row.itemX,giftHalf[row.gift],2.22)
+    if(hit!==Infinity){
+     seenPickup=j;magnet=false;collect(row.gift,j,hit)
+     if(flight)return {dist:dest,x:to,hit:false}
+    }else if(dest>slot+.96)seenPickup=j
+   }else if(row.ramp){
+    // A runner can also enter the sloped deck from either side.
+    const hit=touch(at,mate,Math.max(old,slot),Math.min(dest,slot+5),row.itemX,1.47,1.12)
+    if(hit!==Infinity){
+     seenPickup=j;launch=slot;ramps++;tone(270,960,.48,'triangle')
+    }
    }
   }
   if(j<=clearEnd)continue
@@ -5943,22 +5980,7 @@ function advance(old,dest,from,to,full=dest){
   }
   let hit=Infinity,reason=""
   for(let car of row.traffic){
-   let lane=car.lane,fixed=car.type===-2
-   let radius=fixed?.86:car.parked?front:front/carSpeed(car),hw=fixed?1.04:car.ability===2?1.72:halfWidth
-   const contact=(pos,velocity)=>{
-    let lo=Math.max(old,car.at-radius),hi=Math.min(dest,car.at+radius)
-    if(lo>hi)return Infinity
-    if(Math.abs(velocity)<1e-7){
-     if(Math.abs(pos-lane)>=hw)return Infinity
-    }else{
-     const l=old+(lane-hw-pos)/velocity,r=old+(lane+hw-pos)/velocity
-     lo=Math.max(lo,Math.min(l,r));hi=Math.min(hi,Math.max(l,r))
-     if(lo>hi)return Infinity
-    }
-    if(lo<phaseEnd||lo<invEnd||(car.ability!==1&&heightAt(lo)>(fixed?1.55:2.29)))return Infinity
-    return lo
-   }
-   const a=Math.min(contact(from,dx),joint?contact(net.other,slope):Infinity)
+   const a=trafficContact(car,old,dest,at,mate)
    if(a<hit){hit=a;reason=['','Tabla alta · no se puede saltar','Pala ancha','Interceptor'][car.ability]||''}
   }
   if(hit<Infinity){
@@ -6214,10 +6236,8 @@ function drawBranch(d){
 function branchHint(){
  const hint=$('#forkHint'),b=branchNear(dist),until=b.start+4-dist
  let label=''
- if(ride)label='Atajo  ·  +32 %  ·  '+ride.collected+' / '+shortcutCoins+' monedas'
- else if(elapsed-exitStamp<1.45)label='¡Atajo completado!  +44 monedas'
- else if(!flight&&training<0&&nextBoss>dist&&nextBoss-dist<=95)label='¡Jefe a '+Math.ceil(nextBoss-dist)+' m!  ·  Esquiva primero'
- else if(!flight&&until>0&&until<=85){
+ if(!ride&&!flight&&training<0&&nextBoss>dist&&nextBoss-dist<=95)label='¡Jefe a '+Math.ceil(nextBoss-dist)+' m!  ·  Esquiva primero'
+ else if(!ride&&!flight&&until>0&&until<=85){
   const towards=b.side<0?'← Izquierda':'Derecha →'
   label='Atajo  ·  '+Math.ceil(until)+' m  ·  '+towards
  }
@@ -6242,7 +6262,7 @@ function startSolar(j,d){
     else lo=t
    }
    // At top speed a close interceptor must be gone before it reaches the camera.
-   const delay=Math.min(hi,Math.max(0,timeAtMeter(car.at-front/carSpeed(car))-start-.116))
+   const delay=Math.min(hi,Math.max(0,timeAtMeter(car.at-((car.ability===2?2.34:2.2)+bodyDepth)/carSpeed(car))-start-.116))
    const at=distanceAt(start+delay)
    hits.set(car,{delay,z:(car.at-at)*carSpeed(car),at})
   }
@@ -6353,7 +6373,7 @@ function showTraffic(d,menu,coast=0){
    if(radarEnd>d)place(row.safe,z,15)
    for(let c of row.line){
     let s=c.at-d
-    if(c.taken||s<0||s>89)continue
+    if(c.taken||s< -coinDepth||s>89)continue
     let f=magnet?1-smoothStep(s,0,10):0
     token.position.set(mix(c.x+roadX(s),x,f),mix(c.h+.79+.095*Math.sin(5*elapsed+c.at*.35),air+.38,f),-s)
     token.scale.setScalar(view===0?.09+.73*smoothStep(s,0,9):1)
@@ -6401,24 +6421,34 @@ function advanceFlight(old,dest,from,to){
  let f=flight,hit=Infinity
  const at=p=>mix(from,to,clamp((p-old)/Math.max(.0001,dest-old),0,1))
  const mate=teamMode()?p=>mix(net.other,net.otherNext,clamp((p-old)/Math.max(.0001,dest-old),0,1)):null
- for(let wave of f.waves){
-  if(wave.at>dest+1.5)break
-  if(wave.at<old-1.5)continue
-  const a=Math.max(old,wave.at-1.48),b=Math.min(dest,wave.at+1.48)
-  if(a>b||a<invEnd||a<phaseEnd)continue
-  let left=Math.min(at(a),at(b)),right=Math.max(at(a),at(b))
-  for(let h of wave.obstacles){
-   if((h.lane<left-1.19||h.lane>right+1.19)&&
-     (!mate||h.lane<Math.min(mate(a),mate(b))-1.19||h.lane>Math.max(mate(a),mate(b))+1.19))continue
-   if(shield){shield=false;invEnd=wave.at+2;break}
-   if(absorbHit(a))break
-   hit=a;crashReason=['Globo aerostático','Avión de hélice','Nube eléctrica'][h.kind];break
+ for(const wave of f.waves){
+  if(wave.at>dest+2.3)break
+  if(wave.at<old-2.3)continue
+  const start=Math.max(old,invEnd,phaseEnd),mid=wave.at
+  let kind=-1
+  for(const h of wave.obstacles){
+   const radius=[1.25,1.62,.86][h.kind]+bodyDepth
+   const width=[1.14,.62,1.54][h.kind]
+   let contact=touch(at,mate,Math.max(start,mid-radius),Math.min(dest,mid+radius),h.lane,width)
+   if(h.kind===1){
+    const wing=.45+bodyDepth
+    contact=Math.min(contact,touch(at,mate,Math.max(start,mid-wing),Math.min(dest,mid+wing),h.lane,1.61))
+   }
+   if(contact<hit){hit=contact;kind=h.kind}
   }
-  if(hit<Infinity)break
+  if(kind<0)continue
+  if(shield){shield=false;invEnd=mid+2.3}
+  else if(!absorbHit(hit)){crashReason=['Globo aerostático','Avión de hélice','Nube eléctrica'][kind];break}
+  hit=Infinity
  }
- while(f.first<f.treasure.length&&f.treasure[f.first].at<=Math.min(dest,hit)){
-  let c=f.treasure[f.first++]
-  if(Math.abs(at(c.at)-c.x)<=1.47||mate&&Math.abs(mate(c.at)-c.x)<=1.47){takeGold(c.at,c.x)}
+ const limit=Math.min(dest,hit)
+ while(f.first<f.treasure.length){
+  const c=f.treasure[f.first]
+  if(c.at-coinDepth>limit)break
+  const contact=touch(at,mate,Math.max(old,c.at-coinDepth),Math.min(limit,c.at+coinDepth),c.x,.54)
+  if(contact!==Infinity)takeGold(contact,c.x)
+  else if(c.at+coinDepth>limit)break
+  f.first++
  }
  if(hit<Infinity)return {dist:hit,x:at(hit),hit:true}
  if(cloudAge()>=flightTime){
@@ -6703,7 +6733,6 @@ function menu(){
  if(solarRing)solarRing.visible=false
  impact=null
  origin=+localStorage.route||0
- if(lensBuffer.width>1)lensBuffer.setSize(1,1)
  if(net){send(net,true).catch(()=>{});net=null}
  document.body.className='';drag=null;state='menu';turbo=false;slip=0;syncMusic()
  if(ghost)ghost.visible=false
@@ -7003,6 +7032,10 @@ async function poll(n){
  }
 }
 // The server orders inputs. Both browsers simulate each pair once, regardless of render speed.
+function steeringRate(){
+ // Match the pace of the road or volley on both clients.
+ return boss?32*(1+.023*boss.attacks):32+acceleration*Math.max(0,elapsed)*.85
+}
 function networkTick(now){
  const n=net,limit=Math.floor((now-n.epoch)*.06)
  if(limit<0){elapsed=(now-n.epoch)/1000;return}
@@ -7017,7 +7050,8 @@ function networkTick(now){
    beginGuardian(planet(n.gate));n.gate=0
   }
   n.control=inputs[n.seat]
-  n.otherNext=ride?ride.lane:n.other+clamp(inputs[1-n.seat]-n.other,-32/60,32/60)
+  const step=steeringRate()/60
+  n.otherNext=ride?ride.lane:n.other+clamp(inputs[1-n.seat]-n.other,-step,step)
   tick(clock,1/60)
   n.other=ride?ride.lane:n.otherNext
  }
@@ -7402,7 +7436,7 @@ function moveThreat(f,orb,i,t,age,aim,far,calm,u){
   case 8:X+=arc*sign*2;y=1+left*4+arc*(1.4+Math.cos(3*pi*u));rz=.43*arc*sign;break
   case 9:y=1+aim*1.45*left*left;z*=.23;ry=calm?0:.24*Math.sin(34*age);break
  }
- const impact=smoothStep(t,0,.14)
+ const impact=smoothStep(t,0,f.recovery)
  orb.position.set(X,y-impact*.68,z+impact*2)
  orb.rotation.set(rx,ry,rz)
  orb.scale.setScalar((.5+.5*smoothStep(u,0,.15))*(1-.85*impact))
@@ -7481,21 +7515,22 @@ function nextWave(f,from,index){
  f.targets=[]
  f.slot=-1
  f.counter=index===f.combo.length
- const pace=Math.pow(.945,f.attacks)
+ const pace=1/(1+.03*f.attacks)
+ f.recovery=.15*pace
  if(f.counter){
   const safe=[0,1,2,3,4,5,6].filter(i=>i!==f.previousGun)
   f.gunSeed=f.gunSeed*16807%2147483647
   f.slot=safe[Math.floor(f.gunSeed/2147483647*safe.length)]
   f.previousGun=f.slot
-  f.period=1.18+.56*pace
+  f.period=1.74/(1+.014*f.attacks)
  }else{
   const mask=f.combo[index]
   for(let i=0;i<7;i++)if(mask[f.mirror?6-i:i]==='1')f.targets.push(i)
-  f.period=1.06+(style.beat-.77)*pace
+  f.period=(style.beat+.29)*pace
   f.attacks++
  }
  f.at=from+f.period
- f.resolved=f.launched=f.mateLaunched=f.damaged=f.blocked=false
+ f.resolved=f.launched=f.mateLaunched=f.damaged=false
  f.damage=0
 }
 function beginGuardian(zone=planet(dist)){
@@ -7521,20 +7556,18 @@ function encounterStep(dest,next){
    f.resolved=true
    const ratio=clamp((f.at-f.prevTime)/Math.max(.0001,now-f.prevTime),0,1)
    const cross=mix(x,next,ratio)
-   const lane=clamp(Math.round(cross/3.6)+3,0,6)
-   const other=allied()?mix(net.other,net.otherNext,ratio):0
-   const mateLane=allied()?clamp(Math.round(other/3.6)+3,0,6):-1
+   const other=allied()?mix(net.other,net.otherNext,ratio):Infinity
    if(f.counter){
-    if(lane===f.slot){f.launched=true;f.from=cross}
-    if(mateLane===f.slot){f.mateLaunched=true;f.mateFrom=other}
+    const gun=lanes[f.slot]
+    if(Math.abs(cross-gun)<=1.61+bodyHalf){f.launched=true;f.from=cross}
+    if(Math.abs(other-gun)<=1.61+bodyHalf){f.mateLaunched=true;f.mateFrom=other}
     if(f.launched||f.mateLaunched)tone(185,970,.32,'triangle')
    }else{
-    const unsafe=f.targets.includes(lane)||f.targets.includes(mateLane)
+    const unsafe=f.targets.some(i=>Math.min(Math.abs(cross-lanes[i]),Math.abs(other-lanes[i]))<=1.695+bodyHalf)
     const at=distanceAt(arenaTime(f,f.at))
     if(unsafe&&(net?.pair||at>=Math.max(invEnd,phaseEnd))){
-     if(shield&&!net?.pair){shield=false;f.blocked=true}
-     else if(allied()&&--net.lives>0)f.blocked=true
-     else{
+     if(shield&&!net?.pair)shield=false
+     else if(!allied()||--net.lives<=0){
       crashReason=f.move+' · '+guardians[f.zone][0]
       return {dist:at,x:cross,hit:true}
      }
@@ -7542,8 +7575,8 @@ function encounterStep(dest,next){
    }
   }
   if(!f.counter){
-   if(now+1e-7<f.at+.15)break
-   nextWave(f,f.at+.15,f.wave+1)
+   if(now+1e-7<f.at+f.recovery)break
+   nextWave(f,f.at+f.recovery,f.wave+1)
    continue
   }
   if((f.launched||f.mateLaunched)&&!f.damaged&&now+1e-7>=f.at+.54){
@@ -7553,7 +7586,7 @@ function encounterStep(dest,next){
    tone(123,42,.29,'triangle')
    if(!f.hp){f.win=f.at+.54;break}
   }
-  const reset=f.at+((f.launched||f.mateLaunched)?1.23:.49)
+  const reset=f.at+((f.launched||f.mateLaunched)?1.23:.49*f.recovery/.15)
   if(now+1e-7<reset)break
   nextWave(f,reset,0)
  }
@@ -7589,8 +7622,7 @@ function previewBattle(){
  $('#battlePlan').textContent=bossMax+' PV · '+m.names.join(' → ')+' · Cañón '+m.counter
 }
 function bossHud(f){
- const t=f.clock-f.at,done=f.win!==null
- const bar=$('#bossBar'),line=$('#bossText')
+ const bar=$('#bossBar')
  const name=guardians[f.zone][0]
  if(bar.dataset.name!==name){
   bar.dataset.name=name;$('#bossName').textContent=name
@@ -7599,36 +7631,6 @@ function bossHud(f){
   bar.dataset.life=f.hp
   $('#bossLife').textContent=f.hp+' / '+bossMax
   for(let i=0;i<bossHits;i++)$('#bossHearts').children[i].classList.toggle('spent',i*shotDamage>=f.hp)
- }
- const current=clamp(Math.round(x/3.6)+3,0,6)
- const cells=$('#bossRoad').children
- for(let i=0;i<7;i++){
-  const type=i===f.slot?'gun':f.targets.includes(i)?'risk':'free'
-  const cl=type+(i===current?' here':'')+(allied()&&i===Math.round(net.other/3.6)+3?' mate':'')
-  if(cells[i].className!==cl){
-   cells[i].className=cl
-   cells[i].textContent=type==='gun'?'↑':type==='risk'?'×':''
-  }
- }
- const intro=f.clock-f.birth<revealTime
- const status=$('#bossState')
- const stage=f.phase?'Fase 2':'Fase 1'
- const caption=f.counter?'Contraataque · '+battleStyles[f.zone].counter:stage+' · '+(f.wave+1)+'/'+f.combo.length
- if(status.textContent!==caption)status.textContent=caption
- status.className=f.counter?'counter':f.phase?'fury':''
- status.hidden=done||intro
- const seconds=(Math.ceil(-t*10)/10).toFixed(1).replace('.',',')+' s'
- const label=done?'¡Jefe derrotado!':intro?'Esquiva hasta que aparezca el cañón':
-   t>=0?(f.launched||f.mateLaunched)?(f.damaged?'¡Impacto!  −'+f.damage:'¡Disparo!'):f.blocked?'¡Resististe!':f.counter?'¡Fallaste!':'¡Esquivado!':
-   (f.counter?'¡Al cañón!':f.move)+' · '+seconds
- if(line.textContent!==label)line.textContent=label
- line.classList.toggle('impact',done||f.damaged||f.counter)
- $('#bossRoad').hidden=done||intro
- const clock=$('#bossClock')
- clock.hidden=done||intro
- if(!clock.hidden){
-  clock.style.setProperty('--bar',f.counter?'#ffdb3d':'#ff537a')
-  clock.firstElementChild.style.transform='scaleX('+clamp(-t/f.period,0,1)+')'
  }
 }
 function arenaView(f,size){
@@ -7669,7 +7671,7 @@ function arenaView(f,size){
  f.face.rotation.x=stagger*.21
  
  f.unit.rotation.z=calm?0:Math.sin(age*1.65)*.032+.09*shake+gone*.9
- const strike=f.counter?-stagger:age<revealTime?slam*1.7:smoothStep(t,-1.12,-.8)*(1-smoothStep(t,-.8,-.26))
+ const strike=f.counter?-stagger:age<revealTime?slam*1.7:smoothStep(t/f.period,-.8,-.57)*(1-smoothStep(t/f.period,-.57,-.17))
  for(let i=0;i<2;i++){
   const sign=i?1:-1,hand=f.hands[i]
   hand.position.set(sign*(7.16-strike*1.4),-2.3+.4*Math.sin(age*4+i*pi)+strike*2.1,2.8+strike*1.8)
@@ -7677,7 +7679,7 @@ function arenaView(f,size){
  }
  f.face.rotation.y=.09*Math.sin(age*2)
  for(const mat of f.tints)if(mat.emissive)mat.emissive.setRGB(hit*.95,hit*.3,hit*.08)
- const show=age>=revealTime&&win<0&&t<.145
+ const show=age>=revealTime&&win<0&&t<f.recovery
  const travel=clamp(1+t/(f.period*.78),0,1)
  for(let i=0;i<7;i++){
   const {danger,pad,orb}=f.lanes[i]
@@ -7736,7 +7738,7 @@ function bossFlash(f){
 
 function hud(){
  coinAim=null
- U.innerHTML='<div id="hud"><div id="bossBar"><span id="bossName"></span><span id="bossLife"></span><div id="bossHearts">'+'<i></i>'.repeat(bossHits)+'</div></div><div id="bossFoot"><div id="bossState"></div><div id="bossText"></div><div id="bossClock"><i></i></div><div id="bossRoad">'+'<i></i>'.repeat(7)+'</div></div><div id="zone"></div><div id="forkHint" hidden></div><div id="timers" aria-label="Potenciadores activos"></div><button id="swap" aria-label="Cambiar cámara" onclick="switchView()"></button><div class="top"><div class="meter"><div id="speed"></div><small>TURBO</small><div id="bar"><div id="fill"></div></div></div><div class="tally"><div id="score"></div><span id="gold" class="coin" aria-label="Monedas"></span></div>'+
+ U.innerHTML='<div id="hud"><div id="bossBar"><span id="bossName"></span><span id="bossLife"></span><div id="bossHearts">'+'<i></i>'.repeat(bossHits)+'</div></div><div id="zone"></div><div id="forkHint" hidden></div><div id="timers" aria-label="Potenciadores activos"></div><button id="swap" aria-label="Cambiar cámara" onclick="switchView()"></button><div class="top"><div class="meter"><div id="speed"></div><small>TURBO</small><div id="bar"><div id="fill"></div></div></div><div class="tally"><div id="score"></div><span id="gold" class="coin" aria-label="Monedas"></span></div>'+
  (net?btn(icon('exit'),'menu()','','Abandonar partida'):btn(icon('pause'),'pauseGame()','','Pausa'))+'</div><div id="peer"></div><div id="count" role="status"><div id="lights" aria-hidden="true"><i></i><i></i><i></i></div><b></b></div><div class="pad">'+icon('left')+'<span>Arrastra para esquivar</span>'+icon('right')+'<div id="slider"></div></div></div>'
 }
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
@@ -7992,13 +7994,12 @@ function renderRace(dt){
  const lateral=x+offset
  let t=Math.max(0,elapsed),phase=t%10,v=speedAt(t)
  let turn=effects?slip:0
- bend=effects&&t>0?clamp((cruise(t)*(1+.24*kick)-16.5)/19.46,0,1):0
- bend*=boss?0:1-coast
- let fov=(wide?54:69)+bend*23
- let f=Math.tan(fov*pi/360)
- let z=wide?2.18:1.52
+ // Keep the projection fixed through acceleration and turbo.
+ const fov=wide?54:69
+ const f=Math.tan(fov*pi/360)
+ const z=wide?2.18:1.52
  C.setViewOffset(W,H,0,0,W,H)
- C.position.set(x,((skin?1.665:1.428)+(.855-.218*bend)*f*(z+.425))*ratScale,z*ratScale)
+ C.position.set(x,((skin?1.665:1.428)+.855*f*(z+.425))*ratScale,z*ratScale)
  C.rotation.set(-.07,0,-turn*.021,'YXZ');C.fov=fov;C.updateProjectionMatrix()
  C.position.y+=air
  if(!chase&&!ride)C.rotation.x-=air*.041
@@ -8006,9 +8007,9 @@ function renderRace(dt){
    let z=wide?7.3:9.7
    C.position.set(x*(wide?.76:Math.max(.8,1-.41*C.aspect)),wide?4.18+air*.66:6.84+air*.66,z)
    C.rotation.x=wide?-.245:-.284
-   C.fov=(wide?63:76)+bend*12;C.updateProjectionMatrix()
+   C.fov=wide?63:76;C.updateProjectionMatrix()
  }else if(view===2){
-   C.fov=64+bend*6
+   C.fov=64
    const h=Math.max(24,(roadWidth+.2)/C.aspect)/Math.tan(C.fov*pi/360)*.58
    C.position.set(x*.17,h,1.9);C.rotation.set(-1.19,0,0);C.updateProjectionMatrix()
  }
@@ -8113,6 +8114,7 @@ function renderRace(dt){
  $('#slider').style.setProperty('--x',50+x*45/outerLane+'%')
 }
 function tick(now,dt){
+ const stepLimit=dt*steeringRate()
  let t=(now-start)/1000
  if(ride){
   // Integrate the fast lane on the same clock as the road and stop at the merge.
@@ -8126,7 +8128,7 @@ function tick(now,dt){
  elapsed=t
  if(t<0)return
  let dest=distanceAt(t)
- let move=(net?net.control:target)-x,next=x+Math.sign(move)*Math.min(Math.abs(move),dt*32)
+ let move=(net?net.control:target)-x,next=x+Math.sign(move)*Math.min(Math.abs(move),stepLimit)
  slip=mix(slip,clamp((next-x)/(Math.max(dt,.002)*22),-1,1),1-Math.exp(-dt*19))
  let step
  if(boss){
@@ -8312,34 +8314,8 @@ function frame(now){
 }
 const reverse=new T.PerspectiveCamera(43,1.4,.01,100)
 reverse.layers.set(1)
-// Distort only the main view. The cross terms keep all four borders in frame.
-const lensBuffer=new T.WebGLRenderTarget(1,1,{samples:0})
-const lensScene=new T.Scene(),lensCamera=new T.OrthographicCamera(-1,1,1,-1,0,2)
-const lens=new T.ShaderMaterial({
- uniforms:{frameTex:{value:lensBuffer.texture},curve:{value:0}},
- vertexShader:`varying vec2 v; void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}`,
- fragmentShader:`uniform sampler2D frameTex;
- uniform float curve;
- varying vec2 v;
- void main(){
-   vec2 p=2.*v-1.;
-   vec2 q=p*(1.-curve*(1.-p.yx*p.yx));
-   vec4 col=texture2D(frameTex,.5+.5*q);
-   gl_FragColor=vec4(col.rgb/max(col.a,.001),col.a);
-   #include <colorspace_fragment>
-   gl_FragColor.rgb*=gl_FragColor.a;
- }`
-})
-lensScene.add(new T.Mesh(new T.PlaneGeometry(2,2),lens))
-let bend=0
 function paint(){
- if((state==='play'||state==='end')&&effects&&bend>.001){
-  lensBuffer.setSize(R.domElement.width,R.domElement.height)
-  lens.uniforms.curve.value=bend*.31
-  R.setRenderTarget(lensBuffer);R.render(S,C);R.setRenderTarget(null)
-  R.render(lensScene,lensCamera)
- }else R.render(S,C)
-
+ R.render(S,C)
  if(state!=='play'||boss||elapsed<.55)return
  let w=Math.min(W*.248,H*.267),h=w/1.4,left=W-w-15,top=Math.max(68,H*.106)
  let toggle=$('#swap')

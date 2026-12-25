@@ -1,4 +1,4 @@
-const version='rata-rush-wifi-3'
+const version='rata-rush-wifi-6'
 const files=['./','manifest.webmanifest','iconos/miel-48.png','iconos/miel-180.png','iconos/miel-192.png','iconos/miel-512.png','iconos/miel-seguro.png']
 self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(files)).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
